@@ -38,12 +38,13 @@ try:
         ),
         hashes.SHA256()
     )
-    print("Signature is valid.")
+    print("Signature is valid\n.")
 except InvalidSignature:
-    print("Signature is invalid.")
+    print("Signature is invalid.\n")
+
 
 print( "Verifying with a modified message... ---- ")
-modified_message = b"Hello, this is a modified message."
+modified_message = b"Hello, this is a signed message with modifications.s"
 
 try:
     public_key.verify(
@@ -56,7 +57,7 @@ try:
         hashes.SHA256()
     )
 
-    print("Signature is valid.")
+    print("Signature is valid.\n")
 
 except InvalidSignature:
-    print("Signature is invalid.")
+    print("Signature is invalid.\n")

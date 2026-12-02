@@ -13,7 +13,6 @@ public_key = private_key.public_key()
 
 print("RSA keys generated successfully.")
 
-
 message = b"Hello, this is a signed message."
 
 signature = private_key.sign(
@@ -42,6 +41,7 @@ try:
 except InvalidSignature:
     print("Signature is invalid.\n")
 
+# ------------------
 
 print( "Verifying with a modified message... ---- ")
 modified_message = b"Hello, this is a signed message with modifications.s"

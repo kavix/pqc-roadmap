@@ -1,6 +1,7 @@
 from cryptography.hazmat.primitives.asymmetric import rsa
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.asymmetric import padding
+from cryptography.exceptions import InvalidSignature
 
 
 private_key = rsa.generate_private_key(
@@ -27,10 +28,6 @@ signature = private_key.sign(
 print("Digital signature created successfully.")
 print("Signature length:", len(signature), "bytes")
 
-
-msg = signature + b"tampered"
-from cryptography.exceptions import InvalidSignature
-
 try:
     public_key.verify(
         signature,
@@ -41,9 +38,7 @@ try:
         ),
         hashes.SHA256()
     )
-
     print("Signature is valid.")
-
 except InvalidSignature:
     print("Signature is invalid.")
 

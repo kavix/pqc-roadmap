@@ -15,7 +15,7 @@ Resources:
 - The Open Quantum Safe (OQS) project docs.
 
 ## Stage 2: Make PQC work on your machine (1 day)
-
+(project-01)
 Install `liboqs-python` and sign something:
 
 ```bash
@@ -23,24 +23,7 @@ python -m venv venv && source venv/bin/activate
 pip install liboqs-python
 ```
 
-```python
-import oqs
-
-msg = b"hello pqc"
-with oqs.Signature("ML-DSA-65") as signer:
-    public_key = signer.generate_keypair()
-    signature = signer.sign(msg)
-
-with oqs.Signature("ML-DSA-65") as verifier:
-    print(verifier.verify(msg, signature, public_key))  # True
-
-print(len(public_key), len(signature))  # compare with Ed25519
-```
-
-The main thing to notice is size. An ML-DSA-65 signature is about 3.3 KB, while Ed25519 is 64 bytes. That size difference is a real engineering problem in Kubernetes (annotations, registries, admission requests), and it will be a good finding for your literature review.
-
-(If `pip install` struggles, you may need to build liboqs first. Tell me the error and I'll help.)
-
+That Contain main comparison, how Classical vs PQC algortithms Works
 ## Stage 3: Build the hybrid signer (1 week)
 
 Write a small CLI, in Go since you already use it, that:
